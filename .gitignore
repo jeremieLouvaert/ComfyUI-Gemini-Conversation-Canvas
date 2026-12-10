@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+gemini_api_key.txt
+output/
+.DS_Store
+Thumbs.db

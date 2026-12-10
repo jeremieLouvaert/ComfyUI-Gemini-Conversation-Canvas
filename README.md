@@ -33,8 +33,10 @@ Creates a new conversation and generates the initial image.
 | `session_name` | STRING | Name for saving/loading this session |
 | `model` | COMBO | Gemini model selection |
 | `aspect_ratio` | COMBO | Aspect ratio (1:1, 16:9, 9:16, etc.) |
+| `resolution` | COMBO | Output resolution (512, 1K, 2K, 4K; falls back if unsupported by model) |
 | `input_image` | IMAGE (optional) | Source image for image-to-image editing |
 | `api_key` | STRING (optional) | Google AI API key |
+| `timeout_sec` | INT (optional) | HTTP timeout, default 120s |
 
 **Outputs:** `session`, `image`, `text`, `turn_count`
 
@@ -48,6 +50,8 @@ Sends an edit instruction to an existing conversation. Chainable: connect multip
 | `instruction` | STRING | Natural language edit instruction |
 | `reference_image` | IMAGE (optional) | Reference image to include with the instruction |
 | `aspect_ratio` | COMBO | Can change between turns |
+| `resolution` | COMBO | Output resolution (can change between turns; falls back if unsupported) |
+| `timeout_sec` | INT (optional) | HTTP timeout, default 120s |
 
 **Outputs:** `session`, `image`, `text`, `turn_count`
 
@@ -137,7 +141,7 @@ Restart ComfyUI.
 
 ### Dependencies
 
-- **google-genai** >= 1.0.0: Google's Gen AI Python SDK
+- **google-genai** >= 2.0.0: Google's Gen AI Python SDK
 - **filelock**: concurrent-safe file operations
 - **Pillow**: image conversion
 - **PyTorch**: already present in any ComfyUI installation
@@ -146,7 +150,7 @@ Restart ComfyUI.
 
 | Model | ID | Notes |
 |-------|----|-------|
-| Gemini 3 Pro Image (Nano Banana Pro) | `gemini-3-pro-image-preview` | Best quality, default |
+| Gemini 3 Pro Image (Nano Banana Pro) | `gemini-3-pro-image` | Best quality, default. The old `-preview` name still works and is routed here |
 | Nano Banana 2.1 | `gemini-nano-banana-2.1` | Newest Flash, cheapest per pixel |
 | Gemini 3.1 Flash Image (Nano Banana 2) | `gemini-3.1-flash-image` | Balanced. The old `-preview` name still works and is routed here |
 | Gemini 2.5 Flash Image | `gemini-2.5-flash-image` | Cheapest, 1K only |
